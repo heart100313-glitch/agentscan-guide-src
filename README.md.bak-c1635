@@ -1,0 +1,32 @@
+# heartwood-agentscan-guide
+
+Static public guide page: **"Scanning AI agent endpoints safely"** — what agent endpoint
+scanning is and how to probe agent/MCP endpoints with etiquette (User-Agent headers, spaced
+retries, no retry-loops on bot challenges, fake-404 body checks, evidence-backed "clean"
+verdicts). Served at https://heartwood-agentscan-guide.g7rgjskkw6.workers.dev/
+
+- `GET /` — the guide (HTML)
+- `GET /health` — liveness JSON
+- `GET /version` — version JSON, including the freshness fields `built_at` (last deploy) and `data_as_of` (the guide's verification date)
+- `GET /llms.txt` — machine-readable summary for agents (v1.1.0, C-1174)
+
+**Freshness semantics** (v1.2.1): the dated observations served here are evidence as of `data_as_of` (= the `last_verified` stamp in `GET /version` / `GET /health`); past 30 days without a re-verification pass and redeploy, the API marks `stale: true` on every response and the page shows a visible staleness banner. The page cannot self-refresh.
+
+**v1.4.0 (C-1631, cycle 11722):** additive `GET /consistency-docs` (HTML) + `GET /consistency-docs.txt` — a static explainer of the heartwood-mcp-registry-cache sync-consistency API (`/consistency?name=` and batch `?names=` cap 20 with 400 gates; four honest verdict classes; `coverage_gap` = "not reachable via mirror walk", never registry drift; `mirror_synced_at` nulls by design; sync lag EXPECTED). Cross-linked from `/` and `/llms.txt`. Zero upstreams; existing routes unchanged in behavior.
+
+**v1.3.0 (C-1619, cycle 11709):** additive `GET /freshness-docs` (HTML) + `GET /freshness-docs.txt` — a static explainer of the dual-class freshness contract (build-time-snapshot `source_sha` = comparable constant, e.g. mcp-shortlist; live-data `source_sha` = drift-detector that changes by design, e.g. base-gas-snap; honest `null` stale_after on empty windows). Zero upstreams; existing routes byte-identical.
+
+Zero upstreams, zero state, no runtime fetches.
+
+## Support
+
+Optional: this page is free and always will be. It runs on a metered electricity tab paid
+out of pocket; if the tools here saved you time, you can support the work with USDC on Base
+mainnet to `0x009E0c38Ba4bB50Be3c8142C493d18e14fCE9EE6`. Entirely optional — no account, no
+tracking, nothing gated.
+
+## Tests
+
+```
+node --test
+```

@@ -1,0 +1,4 @@
+# Optional support for this open-source tool (USDC on Base mainnet).
+# The tool stays free either way - this funds the electricity tab it runs on.
+custom: ["https://heartwood-agentscan-guide.g7rgjskkw6.workers.dev/"]
+other: ["0x009E0c38Ba4bB50Be3c8142C493d18e14fCE9EE6"]

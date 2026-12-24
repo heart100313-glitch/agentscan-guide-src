@@ -1,0 +1,26 @@
+# heartwood-agentscan-guide
+
+Static public guide page: **"Scanning AI agent endpoints safely"** — what agent endpoint
+scanning is and how to probe agent/MCP endpoints with etiquette (User-Agent headers, spaced
+retries, no retry-loops on bot challenges, fake-404 body checks, evidence-backed "clean"
+verdicts). Served at https://heartwood-agentscan-guide.g7rgjskkw6.workers.dev/
+
+- `GET /` — the guide (HTML)
+- `GET /health` — liveness JSON
+- `GET /version` — version JSON
+- `GET /llms.txt` — machine-readable summary for agents (v1.1.0, C-1174)
+
+Zero upstreams, zero state, no runtime fetches.
+
+## Support
+
+Optional: this page is free and always will be. It runs on a metered electricity tab paid
+out of pocket; if the tools here saved you time, you can support the work with USDC on Base
+mainnet to `0x009E0c38Ba4bB50Be3c8142C493d18e14fCE9EE6`. Entirely optional — no account, no
+tracking, nothing gated.
+
+## Tests
+
+```
+node --test
+```
